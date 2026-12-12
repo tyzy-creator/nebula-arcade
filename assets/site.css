@@ -214,3 +214,21 @@ h1, h2, h3 { color: #fff; }
   .brand-text .b-arc { letter-spacing: 1.2em; }
 }
 @media (prefers-reduced-motion: reduce) { .neb, .float-card, .gc-art::after { animation: none; } html { scroll-behavior: auto; } }
+
+/* First game: Vacuum the Nebula (featured, coming soon) */
+.game-feature { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); overflow: hidden; margin-bottom: 18px; }
+.gf-art { position: relative; overflow: hidden; min-height: 100%; background: #120830; }
+.gf-art picture, .gf-art img { display: block; width: 100%; height: 100%; }
+.gf-art img { aspect-ratio: 16 / 9; object-fit: cover; transition: transform .7s ease; }
+.game-feature:hover .gf-art img { transform: scale(1.03); }
+.gf-art::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, transparent 72%, rgba(9,5,22,.55)); }
+.gf-body { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 30px 32px; }
+.gf-body h3 { margin: 14px 0 10px; font: 800 30px/1.15 Unbounded, sans-serif; background: linear-gradient(180deg, #fff 30%, #E9B8FF); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.gf-body p { margin: 0 0 18px; color: var(--muted); font-size: 16px; }
+.gf-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.gf-facts li { padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #E2D9FF; background: rgba(177,76,255,.14); border: 1px solid rgba(196,181,253,.25); }
+.game-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.game-grid.two .gc-art { aspect-ratio: 16 / 5; }
+#games .sec-head h2 { text-wrap: balance; }
+@media (max-width: 1020px) { .game-feature { grid-template-columns: minmax(0, 1fr); } .gf-art::after { background: linear-gradient(180deg, transparent 75%, rgba(9,5,22,.5)); } .gf-body { padding: 22px 22px 26px; } }
+@media (max-width: 860px) { .game-grid.two { grid-template-columns: minmax(0, 1fr); } .gf-body h3 { font-size: 24px; } }
