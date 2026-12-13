@@ -344,3 +344,33 @@ h1, h2, h3 { color: #fff; }
 }
 @media (prefers-reduced-motion: reduce) { .gp-slide.on { animation: none; } }
 .faq details p a { color: #D2A6FF; font-weight: 600; }
+
+/* Game page: gameplay video in the gallery (opens full size; shareable with #video) */
+.gp-video img { cursor: pointer; filter: saturate(1.05); }
+.gp-video::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, rgba(10,5,24,.05), rgba(10,5,24,.45)); }
+.gp-play { position: absolute; inset: 0; z-index: 2; margin: auto; width: 88px; height: 88px; display: grid; place-items: center; border-radius: 50%; cursor: pointer;
+  border: 2px solid rgba(255,255,255,.9); background: rgba(123,44,245,.82); box-shadow: 0 0 34px rgba(177,76,255,.75), 0 10px 30px rgba(0,0,0,.45); transition: transform .2s ease, background .2s ease; }
+.gp-play svg { width: 36px; height: 36px; margin-left: 5px; fill: #fff; }
+.gp-video:hover .gp-play, .gp-play:focus-visible { transform: scale(1.08); background: rgba(150,60,255,.92); }
+.gp-vlabel { position: absolute; left: 12px; bottom: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #fff; background: rgba(10,5,24,.78); pointer-events: none; }
+.gp-vlabel svg { width: 12px; height: 12px; fill: #fff; }
+.gp-thumb-video { position: relative; }
+.gp-play-badge { position: absolute; inset: 0; margin: auto; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: rgba(123,44,245,.9); box-shadow: 0 0 12px rgba(177,76,255,.7); }
+.gp-play-badge svg { width: 14px; height: 14px; margin-left: 2px; fill: #fff; }
+.gp-lb-video { width: min(100%, calc((100vh - 140px) * 16 / 9)); display: flex; flex-direction: column; gap: 12px; cursor: default; }
+.gp-lb-video[hidden] { display: none; }
+.gp-lb-frame { position: relative; }
+.gp-lb-video video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #000; box-shadow: 0 30px 80px rgba(0,0,0,.7), 0 0 0 1px rgba(196,181,253,.18); }
+.gp-unmute { position: absolute; top: 14px; left: 14px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.5); background: rgba(123,44,245,.88); color: #fff; font: 700 14px Inter, sans-serif; cursor: pointer; }
+.gp-unmute[hidden] { display: none; }
+.gp-lb-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.gp-lb-title { flex: 1; min-width: 0; font-weight: 700; color: #E2D9FF; }
+.gp-copy { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; cursor: pointer; font: 700 14px Inter, sans-serif; color: #fff;
+  border: 1px solid rgba(196,181,253,.4); background: rgba(123,44,245,.35); transition: background .15s ease, border-color .15s ease; }
+.gp-copy:hover, .gp-copy:focus-visible { background: rgba(123,44,245,.7); border-color: #C77DFF; }
+.gp-copy svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.gp-copy.done { background: rgba(47,207,126,.35); border-color: #3BE38A; }
+.gp-copied { font-weight: 700; color: #7CF0B4; font-size: 14px; word-break: break-all; }
+.gp-lightbox img[hidden] { display: none; }
+@media (max-width: 640px) { .gp-play { width: 64px; height: 64px; } .gp-play svg { width: 26px; height: 26px; } .gp-lb-title { flex-basis: 100%; } }
+.gp-thumbs { scrollbar-color: rgba(177,76,255,.55) transparent; }
