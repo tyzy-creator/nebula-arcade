@@ -2,7 +2,7 @@
 // "https://nebula-arcade-store.<name>.workers.dev". While it's empty the buy buttons stay hidden and "Get it on
 // Discord" shows, like before. Add ?store=preview to a page address to see the store parts anyway.
 (function () {
-  var STORE_URL = '';
+  var STORE_URL = 'https://nebula-store.nebula-b15.workers.dev';
   var preview = /[?&]store=preview\b/.test(location.search);
   var on = !!STORE_URL || preview;
   document.documentElement.classList.toggle('store-on', on);
