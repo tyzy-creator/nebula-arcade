@@ -3,8 +3,11 @@
 // Discord" shows, like before. Add ?store=preview to a page address to see the store parts anyway.
 (function () {
   var STORE_URL = 'https://nebula-store.nebula-b15.workers.dev';
+  // LIVE: false while Stripe is in test mode, so only people with a ?store=preview link see the buy buttons
+  // (a test card would otherwise give anyone a real role). Set it to true after switching Stripe to live.
+  var LIVE = false;
   var preview = /[?&]store=preview\b/.test(location.search);
-  var on = !!STORE_URL || preview;
+  var on = (!!STORE_URL && LIVE) || preview;
   document.documentElement.classList.toggle('store-on', on);
   var base = STORE_URL.replace(/\/+$/, '');
   function apply() {
