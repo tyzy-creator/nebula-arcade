@@ -463,3 +463,4 @@ h1, h2, h3 { color: #fff; }
 @media (max-width: 760px) { .team-links { justify-content: center; } }
 .store-only[hidden], .store-off[hidden] { display: none !important; }
 .gp-pass-list { margin: 0 0 18px; }
+.tt-frame { display: block; width: 100%; max-width: 520px; height: 190px; margin: 0 auto; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 0 30px rgba(177,76,255,.25); }
