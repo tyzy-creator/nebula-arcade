@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your order · Nebula Arcade</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Order result page for the Nebula Arcade store: after buying a game or Star Pass (or if something went wrong), it explains what happened and what to do next in the Nebula Arcade launcher and Discord.">
+<meta name="description" content="Nebula Arcade makes games your TikTok LIVE viewers control with gifts, likes and follows. One free Windows launcher for games, overlays, alert sounds and LIVE stats.">
+<meta property="og:title" content="Nebula Arcade · Chat-powered games for TikTok LIVE">
+<meta property="og:description" content="Games your viewers control with gifts, likes and follows. Free Windows launcher with overlays, alert sounds and LIVE stats.">
+<meta property="og:image" content="assets/img/live.jpg">
+<meta name="theme-color" content="#07040F">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="hc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FA9FF"/><stop offset=".5" stop-color="#B14CFF"/><stop offset="1" stop-color="#FF5AC8"/></linearGradient>
+    <radialGradient id="pd" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#1C0E36"/><stop offset=".6" stop-color="#0A0418"/><stop offset="1" stop-color="#04020A"/></radialGradient>
+    <linearGradient id="rf" gradientUnits="userSpaceOnUse" x1="12" y1="0" x2="228" y2="0"><stop offset="0" stop-color="#8B5CF6"/><stop offset=".45" stop-color="#FF5AC8"/><stop offset=".62" stop-color="#FFB8EE"/><stop offset="1" stop-color="#6F7BFF"/></linearGradient>
+    <linearGradient id="rb" gradientUnits="userSpaceOnUse" x1="12" y1="0" x2="228" y2="0"><stop offset="0" stop-color="#B14CFF"/><stop offset="1" stop-color="#3FA9FF"/></linearGradient>
+    <symbol id="mark" viewBox="0 0 240 240">
+      <g transform="rotate(-28 120 120)"><path d="M12 120A108 30 0 0 1 228 120" fill="none" stroke="url(#rb)" stroke-width="12" opacity=".7"/></g>
+      <circle cx="120" cy="120" r="64" fill="url(#pd)" stroke="url(#hc)" stroke-width="8"/>
+      <g transform="rotate(-28 120 120)"><path d="M12 120A108 30 0 0 0 228 120" fill="none" stroke="url(#rf)" stroke-width="13" stroke-linecap="round"/><path d="M12 120A108 30 0 0 0 228 120" fill="none" stroke="#FFF0FB" stroke-width="4" stroke-linecap="round"/></g>
+    </symbol>
+    <linearGradient id="hzRim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3FA9FF"/><stop offset=".5" stop-color="#B14CFF"/><stop offset="1" stop-color="#FF5AC8"/></linearGradient>
+    <radialGradient id="hzBody" cx="50%" cy="8%" r="70%"><stop offset="0" stop-color="#1E0F3D"/><stop offset=".45" stop-color="#0B0520"/><stop offset="1" stop-color="#03010A"/></radialGradient>
+    <linearGradient id="hzRing" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3FA9FF" stop-opacity="0"/><stop offset=".2" stop-color="#6F7BFF"/><stop offset=".5" stop-color="#FF8BE0"/><stop offset=".8" stop-color="#B14CFF"/><stop offset="1" stop-color="#B14CFF" stop-opacity="0"/></linearGradient>
+    <filter id="hzBlur" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+  </defs>
+</svg>
+
+<div class="space" aria-hidden="true"><div class="neb neb-a"></div><div class="neb neb-b"></div><div class="neb neb-c"></div><canvas id="sky"></canvas></div>
+
+<header class="site-head" id="top">
+  <a class="brand" href="index.html" aria-label="Nebula Arcade home">
+    <svg class="brand-mark" aria-hidden="true"><use href="index.html#mark"/></svg>
+    <span class="brand-text"><span class="b-neb">NEBULA</span><span class="b-arc">ARCADE</span></span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="index.html#how">How it works</a>
+    <a href="index.html#games">Games</a>
+    <a href="index.html#launcher">Launcher</a>
+    <a href="index.html#faq">FAQ</a>
+    <a href="index.html#support">Support</a>
+  </nav>
+  <div class="head-cta">
+    <a class="btn ghost small hide-sm" href="https://discord.gg/Rz5zEhYa9Q" target="_blank" rel="noopener">Discord</a>
+    <a class="btn primary small" href="index.html#download">Download</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main class="thanks" id="thanks">
+  <div class="thanks-icon" id="tIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h1 id="tTitle">Your order</h1>
+  <p id="tText"></p>
+  <div class="glass" id="tSteps" hidden><ol id="tList"></ol></div>
+  <div class="cta-row" id="tActions"></div>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var s = q.get('s') || '', item = q.get('item') || '', why = q.get('why') || '';
+  var NAMES = { 'vacuum-the-nebula': 'Vacuum the Nebula', 'star-pass': 'Star Pass' };
+  var PAGES = { 'vacuum-the-nebula': 'games/vacuum-the-nebula.html#get', 'star-pass': 'games/index.html' };
+  var name = NAMES[item] || 'your order';
+  var pass = item === 'star-pass';
+  var DISCORD = 'https://discord.gg/Rz5zEhYa9Q';
+  var DL = 'https://github.com/tyzy-creator/nebula-arcade/releases/latest/download/Nebula-Arcade-Setup.exe';
+  var $ = function (id) { return document.getElementById(id); };
+  function set(title, text, steps, actions, warn) {
+    $('tTitle').textContent = title; $('tText').textContent = text;
+    document.title = title + ' · Nebula Arcade';
+    if (warn) { $('tIcon').classList.add('warn'); $('tIcon').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v6M12 17h.01"/></svg>'; }
+    if (steps && steps.length) { $('tSteps').hidden = false; steps.forEach(function (t) { var li = document.createElement('li'); li.innerHTML = t; $('tList').appendChild(li); }); }
+    (actions || []).forEach(function (a) { var el = document.createElement('a'); el.className = 'btn ' + (a.kind || 'ghost') + ' big'; el.href = a.href; el.textContent = a.text; if (/^https?:/.test(a.href)) { el.target = '_blank'; el.rel = 'noopener'; } $('tActions').appendChild(el); });
+  }
+  var launcherSteps = [
+    '<b>Open the Nebula Arcade launcher</b> (don’t have it? <a href="' + DL + '">download it</a>).',
+    '<b>Sign in with the same Discord account</b> you just used.',
+    pass ? '<b>Every game is unlocked</b> in your Library. Press Play.' : '<b>Vacuum the Nebula is in your Library.</b> Press Play.',
+    'Not there yet? Click into the launcher, or wait a minute: it checks your Discord roles every few minutes.'
+  ];
+  var tryAgain = { text: 'Try again', href: PAGES[item] || 'games/index.html', kind: 'primary' };
+  var help = { text: 'Ask in our Discord', href: DISCORD };
+  if (s === 'ok') {
+    set(pass ? 'Welcome to Star Pass!' : 'Vacuum the Nebula is yours!',
+      pass ? 'Your Star Pass is active and your Discord role is on. You’ll get a receipt by email from Link, Stripe’s checkout. You can manage or cancel Star Pass any time at link.com.'
+           : 'Payment received and your Discord role is on. You’ll get a receipt by email from Link, Stripe’s checkout.',
+      launcherSteps, [{ text: 'Download the launcher', href: DL, kind: 'primary' }, { text: 'Open our Discord', href: DISCORD }]);
+  } else if (s === 'owned') {
+    set('You already have it',
+      pass ? 'Your Discord account already has Star Pass, so there’s nothing to pay for.' : 'Your Discord account can already play ' + name + ' (from buying it, or from your Star Pass), so you weren’t charged.',
+      launcherSteps.slice(0, 3), [{ text: 'Download the launcher', href: DL, kind: 'primary' }]);
+  } else if (s === 'pending') {
+    set('Payment is on its way', 'Your payment is still being processed by your bank. Your Discord role is added by itself as soon as it clears, and you’ll get an email from Link.', null, [help]);
+  } else if (s === 'cancel') {
+    set('No problem', 'Nothing was charged. You can come back whenever you like.', null, [tryAgain], true);
+  } else {
+    var msg = {
+      not_ready: 'The store isn’t open yet. Check our Discord for when it opens.',
+      expired: 'That sign-in timed out or was finished in a different browser. Please try again in the same browser.',
+      discord_denied: 'Discord sign-in was cancelled, so nothing was charged.',
+      discord_failed: 'Discord didn’t sign you in. Please try again.',
+      join_failed: 'We couldn’t add you to the Nebula Arcade Discord, so nothing was charged. Join it yourself with the button below, then try again.',
+      checkout_failed: 'The checkout page didn’t open, so nothing was charged. Please try again in a minute.',
+      role_failed: 'Your payment went through, but Discord didn’t take your role yet. It’s retried by itself; if it isn’t there in 10 minutes, message us in Discord and we’ll sort it out.',
+      session: 'We couldn’t find that order. If you paid, message us in Discord.',
+      item: 'That item isn’t sold here.'
+    }[why] || 'Something went wrong on our side, so nothing was charged. Please try again in a minute.';
+    var acts = why === 'join_failed' ? [{ text: 'Join our Discord', href: DISCORD, kind: 'primary' }, tryAgain] : why === 'role_failed' || why === 'session' ? [help] : [tryAgain, help];
+    set('That didn’t work', msg, null, acts, true);
+  }
+})();
+</script>
+
+
+<footer class="foot">
+  <div class="foot-top">
+    <div class="foot-brand">
+      <a class="brand" href="index.html"><svg class="brand-mark" aria-hidden="true"><use href="index.html#mark"/></svg><span class="brand-text"><span class="b-neb">NEBULA</span><span class="b-arc">ARCADE</span></span></a>
+      <p>Chat-powered games for TikTok LIVE.</p>
+    </div>
+    <div class="foot-col"><h4>Explore</h4><a href="index.html#how">How it works</a><a href="index.html#games">Games</a><a href="index.html#launcher">Launcher</a><a href="index.html#download">Download</a><a href="index.html#faq">FAQ</a></div>
+    <div class="foot-col"><h4>Community</h4><a href="https://discord.gg/Rz5zEhYa9Q" target="_blank" rel="noopener">Discord</a><a href="index.html#support">Get help</a></div>
+    <div class="foot-col"><h4>Legal</h4><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></div>
+  </div>
+  <p class="disclaimer">Nebula Arcade is an independent studio. Not affiliated with or endorsed by TikTok, ByteDance, TikFinity, BetterTok, Discord, Mojang or Microsoft. © 2026 Nebula Arcade.</p>
+</footer>
+
+<script src="assets/stars.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
