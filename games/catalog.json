@@ -21,5 +21,14 @@
       }
     }
   ],
-  "upcoming": []
+  "upcoming": [
+    {
+      "id": "word-nebula",
+      "name": "Word Nebula",
+      "blurb": "Your whole chat guesses the five-letter word together: votes, your countdown, gift hints and priority guesses.",
+      "when": "Coming soon",
+      "image": "../assets/img/word-nebula.jpg",
+      "page": "word-nebula.html"
+    }
+  ]
 }
